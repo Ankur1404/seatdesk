@@ -86,3 +86,15 @@ class OperatorSummaryResponse(BaseModel):
 class ReleaseStaleHoldsResponse(BaseModel):
     released: int
     booking_ids: list[int]
+
+# booking query shema
+
+class TripQuery(BaseModel):
+    origin: str | None = None
+    destination: str | None = None
+    max_fare_inr: int | None = None
+    bus_type: str | None = None
+
+
+class AISearchRequest(BaseModel):
+    query: str
