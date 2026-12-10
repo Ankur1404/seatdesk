@@ -42,7 +42,7 @@ def duplicate_bookings(bookings):
     return sorted(pair for pair, count in counts.items() if count > 1)
 
 
-def two_sum_pairs_nested(fares, budget):
+def pairs_for_budget_nested(fares, budget):
     """Find index pairs whose fares add up to budget using nested loops."""
     pairs = []
     comparisons = 0
@@ -55,8 +55,7 @@ def two_sum_pairs_nested(fares, budget):
 
     return pairs, comparisons
 
-
-def two_sum_pairs_hashed(fares, budget):
+def pairs_for_budget_hashed(fares, budget):
     """Find index pairs using a hash map."""
     pairs = []
     seen = {}

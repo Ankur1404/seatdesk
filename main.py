@@ -14,6 +14,7 @@ from datetime import datetime
 from algo import merge_sorted
 from schemas import TripQuery, AISearchRequest
 from llm_client import extract_trip_query
+from advisory_search import search_advisories
 
 def hours_until(departure_at: str, now: str) -> float:
     departure = datetime.strptime(departure_at, "%Y-%m-%d %H:%M:%S")
@@ -870,3 +871,11 @@ def ai_trip_search(
         "trips": trips,
     }
 
+# C4: Return relevant advisories when the user mentions a problem.
+
+@app.get("/advisories/search")
+def advisory_search(
+    q: str = Query(..., min_length=3),
+    top_k: int = Query(3, ge=1, le=8)
+):
+    return search_advisories(q, top_k)
