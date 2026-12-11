@@ -12,126 +12,39 @@
 
 <body>
     <!-- Top Navigation -->
-    <nav class="navbar">
-        <a href="#home" class="brand">SeatDesk<span>.</span></a>
+    <nav class="navbar" aria-label="Primary navigation">
+        <a href="#home" class="brand" data-view="home">SeatDesk<span>.</span></a>
 
         <div class="nav-links">
             <a href="#home" class="nav-link active" data-view="home">Home</a>
             <a href="#trips" class="nav-link" data-view="trips">Find Trips</a>
-            <a href="#bookings" class="nav-link" data-view="bookings">My Bookings</a>
-            <a href="#profile" class="nav-link" data-view="profile">Profile</a>
+            <a href="#dashboard" class="nav-link" data-view="dashboard" data-auth-only hidden>Dashboard</a>
+            <a href="#bookings" class="nav-link" data-view="bookings" data-auth-only hidden>My Bookings</a>
         </div>
 
         <div class="nav-auth">
-            <span id="user-name"></span>
-            <button type="button" id="logout-btn" class="secondary-button" hidden>
+            <button type="button" id="open-login-btn" class="nav-ghost-button">
+                Sign in
+            </button>
+            <button type="button" id="open-register-btn" class="primary-button nav-register-button">
+                Register
+            </button>
+            <a href="#profile" id="user-name" class="nav-profile-link" data-view="profile" hidden></a>
+            <button type="button" id="logout-btn" class="secondary-button nav-logout-button" hidden>
                 Logout
             </button>
         </div>
     </nav>
 
     <main>
-        <!-- Home / Authentication -->
+        <!-- Minimal Homepage Header (preserves space for future custom sections) -->
         <section id="home-view" class="page-view">
-            <section class="auth-section">
-                <div class="auth-card">
-                    <div class="auth-heading">
-                        <p class="eyebrow">WELCOME TO SEATDESK</p>
-                        <h1>Your journey starts here.</h1>
-                        <p>Sign in or create an account to book your journey.</p>
-                    </div>
-
-                    <div class="auth-tabs">
-                        <button type="button" id="login-tab" class="auth-tab active">
-                            Sign in
-                        </button>
-                        <button type="button" id="register-tab" class="auth-tab">
-                            Create account
-                        </button>
-                    </div>
-
-                    <form id="login-form" class="auth-form">
-                        <div class="form-group">
-                            <label for="email">Email address</label>
-                            <input type="email" id="email" name="email" placeholder="you@example.com"
-                                autocomplete="email" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="password">Password</label>
-                            <input type="password" id="password" name="password" placeholder="Enter your password"
-                                autocomplete="current-password" required>
-                        </div>
-
-                        <button type="submit" class="primary-button">Sign in</button>
-                    </form>
-
-                    <form id="register-form" class="auth-form" hidden>
-                        <div class="form-group">
-                            <label for="name">Full name</label>
-                            <input type="text" id="name" name="full_name" placeholder="Enter your full name"
-                                autocomplete="name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="register-email">Email address</label>
-                            <input type="email" id="register-email" name="email" placeholder="you@example.com"
-                                autocomplete="email" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="register-password">Password</label>
-                            <input type="password" id="register-password" name="password"
-                                placeholder="Create a password" minlength="8" autocomplete="new-password" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="confirm-password">Confirm password</label>
-                            <input type="password" id="confirm-password" placeholder="Re-enter your password"
-                                minlength="8" autocomplete="new-password" required>
-                        </div>
-
-                        <button type="submit" class="primary-button">Create account</button>
-                    </form>
-
-                    <p id="auth-message" class="feedback-message" role="status" aria-live="polite"></p>
-
-                    <p class="auth-note">
-                        You can explore available trips without signing in.
-                    </p>
-                </div>
-            </section>
-        </section>
-
-        <!-- Passenger Dashboard -->
-        <section id="dashboard-view" class="page-view" hidden>
-            <div class="section-heading">
-                <p class="eyebrow">PASSENGER DASHBOARD</p>
-                <h1>
-                    Welcome back,
-                    <span id="dashboard-name">Passenger</span>
-                </h1>
-                <p>Manage your journeys from one place.</p>
+            <div class="home-intro">
+                <p class="eyebrow">INTERCITY BUS BOOKING</p>
+                <h1>Simple, reliable intercity journeys.</h1>
+                <p>Search available routes, hold your seat, and complete checkout in moments.</p>
             </div>
-
-            <div class="dashboard-summary">
-                <div class="summary-card">
-                    <p>Total bookings</p>
-                    <h2 id="total-bookings">0</h2>
-                </div>
-
-                <div class="summary-card">
-                    <p>Upcoming journeys</p>
-                    <h2 id="upcoming-bookings">0</h2>
-                </div>
-            </div>
-
-            <div class="section-heading">
-                <h2>Recent bookings</h2>
-                <a href="#bookings" data-view="bookings">View all</a>
-            </div>
-
-            <div id="recent-bookings"></div>
+            <div id="home-custom-sections" class="home-custom-sections" aria-label="Featured sections"></div>
         </section>
 
         <!-- Find Trips -->
@@ -139,11 +52,11 @@
             <section class="search-section">
                 <div class="section-heading">
                     <p class="eyebrow">EXPLORE DESTINATIONS</p>
-                    <h1>Where would you like to go?</h1>
-                    <p>Find your next intercity journey.</p>
+                    <h2>Where would you like to go?</h2>
+                    <p>Search upcoming trips by city or maximum fare without signing in.</p>
                 </div>
 
-                <form id="search-form" class="search-form">
+                <form id="search-form" class="search-form" novalidate>
                     <div class="form-group">
                         <label for="origin">From</label>
                         <input type="text" id="origin" name="origin" placeholder="Departure city">
@@ -156,34 +69,164 @@
 
                     <div class="form-group">
                         <label for="max-fare">Maximum fare (₹)</label>
-                        <input type="text" id="max-fare" name="max_fare" placeholder="Your budget">
+                        <input type="text" id="max-fare" name="max_fare" inputmode="numeric" placeholder="Your budget">
                     </div>
 
-                    <button type="submit" class="primary-button search-button">
-                        Search trips
-                    </button>
+                    <div class="search-actions">
+                        <button type="submit" id="search-submit-btn" class="primary-button search-button">
+                            Search trips
+                        </button>
+                        <button type="button" id="reset-search-btn" class="secondary-button">
+                            Reset
+                        </button>
+                    </div>
                 </form>
-
-                <p id="message" class="feedback-message" role="status" aria-live="polite"></p>
             </section>
 
             <section class="trips-section">
-                <div class="section-heading">
-                    <p class="eyebrow">YOUR NEXT JOURNEY</p>
-                    <h2>Available trips</h2>
+                <div class="section-heading section-heading-row">
+                    <div>
+                        <p class="eyebrow">YOUR NEXT JOURNEY</p>
+                        <h2>Available trips</h2>
+                    </div>
+                    <p id="message" class="feedback-message trip-count-badge" role="status" aria-live="polite"></p>
                 </div>
+
+                <div id="hold-checkout-bar" class="hold-checkout-bar" hidden>
+                    <p id="hold-checkout-text" class="hold-checkout-text"></p>
+                    <div class="hold-checkout-actions">
+                        <button type="button" id="hold-to-checkout-btn" class="primary-button pagination-btn">
+                            Proceed to Checkout
+                        </button>
+                        <button type="button" id="hold-to-deskpay-btn" class="secondary-button pagination-btn">
+                            Pay with DeskPay
+                        </button>
+                    </div>
+                </div>
+
+                <nav id="trip-pagination" class="pagination-bar" aria-label="Trip results pagination" hidden>
+                    <p id="pagination-range" class="pagination-range"></p>
+                    <div class="pagination-controls">
+                        <button type="button" id="prev-page-btn" class="secondary-button pagination-btn">
+                            Previous
+                        </button>
+                        <span id="pagination-status" class="pagination-status"></span>
+                        <button type="button" id="next-page-btn" class="secondary-button pagination-btn">
+                            Next
+                        </button>
+                    </div>
+                </nav>
 
                 <div id="trip-list" class="trip-grid"></div>
             </section>
         </section>
 
+        <!-- Passenger Dashboard -->
+        <section id="dashboard-view" class="page-view" hidden>
+            <div class="section-heading section-heading-row">
+                <div>
+                    <p class="eyebrow">PASSENGER DASHBOARD</p>
+                    <h1>
+                        Welcome back,
+                        <span id="dashboard-name">Passenger</span>
+                    </h1>
+                    <p>Track your upcoming journeys, pending holds, and recent tickets.</p>
+                </div>
+                <a href="#trips" class="primary-button inline-cta" data-view="trips">Find a trip</a>
+            </div>
+
+            <div class="dashboard-summary">
+                <div class="summary-card">
+                    <p>Total bookings</p>
+                    <h2 id="total-bookings">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Upcoming journeys</p>
+                    <h2 id="upcoming-bookings">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Pending payment</p>
+                    <h2 id="held-bookings">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Confirmed tickets</p>
+                    <h2 id="confirmed-bookings">0</h2>
+                </div>
+            </div>
+
+            <div class="section-heading section-heading-row">
+                <div>
+                    <h2>Recent bookings</h2>
+                    <p>Your latest booking activity.</p>
+                </div>
+                <a href="#bookings" class="text-link" data-view="bookings">View all bookings →</a>
+            </div>
+
+            <div id="recent-bookings"></div>
+        </section>
+
+        <!-- Checkout View -->
+        <section id="checkout-view" class="page-view" hidden>
+            <div class="section-heading">
+                <p class="eyebrow">STEP 1 OF 2 · BOOKING REVIEW</p>
+                <h1>Checkout</h1>
+                <p>Review your held seat reservation before proceeding to DeskPay.</p>
+            </div>
+
+            <div id="checkout-feedback" class="feedback-message" role="status" aria-live="polite"></div>
+
+            <div id="checkout-content" class="checkout-layout"></div>
+        </section>
+
+        <!-- DeskPay Simulated Payment Gateway -->
+        <section id="deskpay-view" class="page-view" hidden>
+            <div class="deskpay-shell">
+                <header class="deskpay-header">
+                    <div class="deskpay-brand">
+                        <span class="deskpay-logo-mark" aria-hidden="true">DP</span>
+                        <div>
+                            <p class="deskpay-title">DeskPay</p>
+                            <p class="deskpay-subtitle">Secure Demo Checkout</p>
+                        </div>
+                    </div>
+                    <span class="deskpay-demo-pill">SIMULATION MODE</span>
+                </header>
+
+                <div class="deskpay-notice" role="note">
+                    This is a simulated payment environment for SeatDesk. No real financial transaction occurs, and no real card numbers, CVVs, UPI PINs, or banking passwords are collected.
+                </div>
+
+                <div id="deskpay-feedback" class="feedback-message" role="status" aria-live="polite"></div>
+
+                <div id="deskpay-content" class="deskpay-body"></div>
+            </div>
+        </section>
+
         <!-- My Bookings -->
         <section id="bookings-view" class="page-view" hidden>
-            <div class="section-heading">
-                <p class="eyebrow">YOUR JOURNEYS</p>
-                <h1>My Bookings</h1>
-                <p>View and manage your bus tickets.</p>
+            <div class="section-heading section-heading-row">
+                <div>
+                    <p class="eyebrow">YOUR JOURNEYS</p>
+                    <h1>My Bookings</h1>
+                    <p>View ticket statuses, complete held payments, or manage reservations.</p>
+                </div>
+                <button type="button" id="refresh-bookings-btn" class="secondary-button">
+                    Refresh
+                </button>
             </div>
+
+            <div class="filter-bar" id="booking-filters" role="group" aria-label="Filter bookings by status">
+                <button type="button" class="filter-pill active" data-status-filter="all">All</button>
+                <button type="button" class="filter-pill" data-status-filter="held">Held</button>
+                <button type="button" class="filter-pill" data-status-filter="confirmed">Confirmed</button>
+                <button type="button" class="filter-pill" data-status-filter="completed">Completed</button>
+                <button type="button" class="filter-pill" data-status-filter="cancelled">Cancelled</button>
+            </div>
+
+            <p id="bookings-feedback" class="feedback-message" role="status" aria-live="polite"></p>
 
             <div id="booking-list" class="booking-list">
                 <p class="empty">Your bookings will appear here.</p>
@@ -195,13 +238,18 @@
             <div class="section-heading">
                 <p class="eyebrow">BOOKING INFORMATION</p>
                 <h1>Booking Details</h1>
+                <p>Complete reservation summary and available passenger actions.</p>
             </div>
+
+            <p id="booking-details-feedback" class="feedback-message" role="status" aria-live="polite"></p>
 
             <div id="booking-details" class="booking-details"></div>
 
-            <button type="button" id="back-to-bookings" class="secondary-button">
-                Back to bookings
-            </button>
+            <div class="details-footer-actions">
+                <button type="button" id="back-to-bookings" class="secondary-button">
+                    Back to bookings
+                </button>
+            </div>
         </section>
 
         <!-- Passenger Profile -->
@@ -209,7 +257,7 @@
             <div class="section-heading">
                 <p class="eyebrow">YOUR ACCOUNT</p>
                 <h1>My Profile</h1>
-                <p>Your passenger information.</p>
+                <p>Your passenger account details.</p>
             </div>
 
             <div class="profile-card">
@@ -225,9 +273,103 @@
                     <strong>Role:</strong>
                     <span id="profile-role">-</span>
                 </p>
+                <div class="profile-actions">
+                    <a href="#bookings" class="primary-button inline-cta" data-view="bookings">My Bookings</a>
+                    <a href="#dashboard" class="secondary-button inline-cta" data-view="dashboard">Dashboard</a>
+                </div>
             </div>
         </section>
     </main>
+
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="modal-backdrop" hidden>
+        <div class="modal-dialog auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+            <div class="modal-header">
+                <div class="auth-heading">
+                    <p class="eyebrow">SEATDESK ACCOUNT</p>
+                    <h2 id="auth-modal-title">Sign in to continue</h2>
+                    <p id="auth-modal-subtitle">Access your bookings and reserve seats.</p>
+                </div>
+                <button type="button" id="close-auth-modal" class="modal-close" aria-label="Close authentication modal">
+                    ×
+                </button>
+            </div>
+
+            <div id="auth-context-banner" class="context-banner" hidden></div>
+
+            <div class="auth-tabs" role="tablist">
+                <button type="button" id="login-tab" class="auth-tab active" role="tab" aria-selected="true">
+                    Sign in
+                </button>
+                <button type="button" id="register-tab" class="auth-tab" role="tab" aria-selected="false">
+                    Create account
+                </button>
+            </div>
+
+            <form id="login-form" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password"
+                        autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" id="login-submit-btn" class="primary-button">Sign in</button>
+            </form>
+
+            <form id="register-form" class="auth-form" hidden novalidate>
+                <div class="form-group">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="full_name" placeholder="Enter your full name"
+                        autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-email">Email address</label>
+                    <input type="email" id="register-email" name="email" placeholder="you@example.com"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password"
+                        placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm password</label>
+                    <input type="password" id="confirm-password" placeholder="Re-enter your password"
+                        minlength="8" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" id="register-submit-btn" class="primary-button">Create account</button>
+            </form>
+
+            <p id="auth-message" class="feedback-message" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal-backdrop" hidden>
+        <div class="modal-dialog confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+            <div class="modal-header">
+                <h2 id="confirm-modal-title">Confirm action</h2>
+                <button type="button" id="close-confirm-modal" class="modal-close" aria-label="Close confirmation dialog">
+                    ×
+                </button>
+            </div>
+            <p id="confirm-modal-message" class="confirm-message"></p>
+            <div class="confirm-actions">
+                <button type="button" id="confirm-cancel-btn" class="secondary-button">Keep booking</button>
+                <button type="button" id="confirm-proceed-btn" class="danger-button">Confirm</button>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <p>SeatDesk · Making intercity travel simpler.</p>

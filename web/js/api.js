@@ -43,8 +43,20 @@ function getTrips(filters = {}) {
         params.push(`destination=${encodeURIComponent(filters.destination)}`);
     }
 
+    if (filters.bus_type) {
+        params.push(`bus_type=${encodeURIComponent(filters.bus_type)}`);
+    }
+
     if (filters.max_fare !== "" && filters.max_fare != null) {
         params.push(`max_fare=${encodeURIComponent(filters.max_fare)}`);
+    }
+
+    if (filters.page != null) {
+        params.push(`page=${encodeURIComponent(filters.page)}`);
+    }
+
+    if (filters.limit != null) {
+        params.push(`limit=${encodeURIComponent(filters.limit)}`);
     }
 
     const query = params.length ? `?${params.join("&")}` : "";
@@ -69,8 +81,18 @@ function createBooking(data, token) {
     });
 }
 
-function getBookings(token) {
-    return fetch(`${API_BASE_URL}/bookings?limit=50`, {
+function getBookings(token, page = 1, status = "") {
+    const params = ["limit=50"];
+
+    if (page > 1) {
+        params.push(`page=${encodeURIComponent(page)}`);
+    }
+
+    if (status) {
+        params.push(`status=${encodeURIComponent(status)}`);
+    }
+
+    return fetch(`${API_BASE_URL}/bookings?${params.join("&")}`, {
         headers: {
             "Authorization": `Bearer ${token}`
         }
