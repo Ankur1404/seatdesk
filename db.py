@@ -6,14 +6,16 @@ from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
 load_dotenv()
 
-DATABASE_URL= os.getenv("DATABASE_URL","sqlite:///./seatdesk.db")
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./seatdesk.db")
 
 connection_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(DATABASE_URL, connect_args=connection_args)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
+
 class Base(DeclarativeBase):
     pass
+
 
 def get_db():
     db = SessionLocal()
@@ -21,8 +23,4 @@ def get_db():
         yield db
     finally:
         db.close()
-
-
-
-
 

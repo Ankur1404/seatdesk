@@ -1,9 +1,6 @@
-
 const API_BASE_URL = "http://127.0.0.1:8000";
 
-// =========================================
 // Authentication
-// =========================================
 
 function register(userData) {
     return fetch(`${API_BASE_URL}/auth/register`, {
@@ -33,9 +30,7 @@ function getCurrentUser(token) {
     });
 }
 
-// =========================================
 // Trips
-// =========================================
 
 function getTrips(filters = {}) {
     const params = [];
@@ -61,9 +56,7 @@ function getTripById(tripId) {
     return fetch(`${API_BASE_URL}/trips/${tripId}`);
 }
 
-// =========================================
 // Bookings
-// =========================================
 
 function createBooking(data, token) {
     return fetch(`${API_BASE_URL}/bookings`, {

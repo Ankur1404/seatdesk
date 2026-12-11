@@ -1,20 +1,50 @@
-from fastapi import FastAPI,Request,Depends, HTTPException, status,Query,BackgroundTasks
-from fastapi.middleware.cors import CORSMiddleware
+from datetime import datetime
 import time
-from db import get_db
+
+from fastapi import (
+    BackgroundTasks,
+    Depends,
+    FastAPI,
+    HTTPException,
+    Query,
+    Request,
+    status,
+)
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+import jwt
 from sqlalchemy import func
 from sqlalchemy.orm import Session
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-import jwt
-from models import User,Trip, Route, Booking, Ledger
-from security import decode_access_token,hash_password, create_access_token,verify_password
-from schemas import ReleaseStaleHoldsResponse,OperatorSummaryResponse,BookingCancelResponse,BookingStatusUpdateRequest,RegisterRequest, TokenResponse,LoginRequest,UserResponse,TripResponse, TripListResponse, BookingCreateRequest, BookingResponse,BookingListResponse
-from seed_data import DESK_NOW
-from datetime import datetime
-from algo import merge_sorted
-from schemas import TripQuery, AISearchRequest
-from llm_client import extract_trip_query
+
 from advisory_search import search_advisories
+from algo import merge_sorted
+from db import get_db
+from llm_client import extract_trip_query
+from models import Booking, Ledger, Route, Trip, User
+from schemas import (
+    AISearchRequest,
+    BookingCancelResponse,
+    BookingCreateRequest,
+    BookingListResponse,
+    BookingResponse,
+    BookingStatusUpdateRequest,
+    LoginRequest,
+    OperatorSummaryResponse,
+    RegisterRequest,
+    ReleaseStaleHoldsResponse,
+    TokenResponse,
+    TripListResponse,
+    TripResponse,
+    UserResponse,
+)
+from security import (
+    create_access_token,
+    decode_access_token,
+    hash_password,
+    verify_password,
+)
+from seed_data import DESK_NOW
+
 
 def hours_until(departure_at: str, now: str) -> float:
     departure = datetime.strptime(departure_at, "%Y-%m-%d %H:%M:%S")
@@ -23,12 +53,10 @@ def hours_until(departure_at: str, now: str) -> float:
     return (departure - current).total_seconds() / 3600
 
 
-
-
 app = FastAPI(
     title="SeatDesk API",
     description="API for managing bus tickets and bookings",
-    version="1.0.0"
+    version="1.0.0",
 )
 
 app.add_middleware(
@@ -37,7 +65,8 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    )
+)
+
 
 @app.middleware("http")
 async def add_process_time_header(request: Request, call_next):
@@ -52,7 +81,6 @@ async def add_process_time_header(request: Request, call_next):
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
-# To get the user identity:-
 
 def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
@@ -87,7 +115,7 @@ def get_current_user(
 
     return user
 
-# Role Authorization check :-
+
 def require_role(*allowed_roles: str):
     def role_checker(
         current_user: User = Depends(get_current_user),
@@ -103,16 +131,11 @@ def require_role(*allowed_roles: str):
     return role_checker
 
 
-
-# ENDPOINTS :-
-
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
 
 
-
-# User Signup Endpoint :-
 @app.post(
     "/auth/register",
     response_model=TokenResponse,
@@ -122,7 +145,6 @@ def register_user(
     user_data: RegisterRequest,
     db: Session = Depends(get_db),
 ):
-    # Check whether the email is already registered
     existing_user = db.query(User).filter(
         User.email == user_data.email
     ).first()
@@ -140,7 +162,6 @@ def register_user(
             detail="Password must not exceed 72 bytes",
         )
 
-    # Hash the password before storing it
     new_user = User(
         email=user_data.email,
         password_hash=hash_password(user_data.password),
@@ -152,7 +173,6 @@ def register_user(
     db.commit()
     db.refresh(new_user)
 
-    # Generate an access token for the newly registered user
     access_token = create_access_token(
         user_id=new_user.id,
         role=new_user.role,
@@ -163,7 +183,6 @@ def register_user(
         "token_type": "bearer",
     }
 
-# User Login Endpoint :-
 
 @app.post("/auth/login", response_model=TokenResponse)
 def login_user(
@@ -204,7 +223,6 @@ def login_user(
         "token_type": "bearer",
     }
 
-# User Profile Endpoint :-
 
 @app.get("/auth/me", response_model=UserResponse)
 def get_current_user_profile(
@@ -218,9 +236,6 @@ def get_current_user_profile(
     }
 
 
-# ALL Trips Endpoint :-
-
-
 @app.get("/trips", response_model=TripListResponse)
 def get_trips(
     origin: str | None = Query(default=None),
@@ -231,7 +246,6 @@ def get_trips(
     limit: int = Query(default=10, ge=1, le=50),
     db: Session = Depends(get_db),
 ):
-
     booked_seats = (
         db.query(
             Booking.trip_id.label("trip_id"),
@@ -299,9 +313,6 @@ def get_trips(
     }
 
 
-# Filtereed Trips Endpoint :-
-
-
 @app.get("/trips/{trip_id}", response_model=TripResponse)
 def get_trip(
     trip_id: int,
@@ -343,9 +354,6 @@ def get_trip(
     }
 
 
-# BOOKING ENDPOINTS :-
-
-                                
 def send_booking_notification(booking_id: int):
     with open("notifications.log", "a", encoding="utf-8") as file:
         file.write(f"booking {booking_id}: Booking created successfully\n")
@@ -418,9 +426,6 @@ def create_booking(
     return new_booking
 
 
-
-# GET Bookings Endpoint :-
-
 @app.get("/bookings", response_model=BookingListResponse)
 def get_bookings(
     status_filter: str | None = Query(default=None, alias="status"),
@@ -462,8 +467,6 @@ def get_bookings(
         "limit": limit,
     }
 
-
-# PAYMENTS ENDPOINTS :-
 
 @app.post(
     "/bookings/{booking_id}/pay",
@@ -511,8 +514,6 @@ def pay_booking(
     return booking
 
 
-# Payment Status Update Endpoint :-
-
 @app.patch(
     "/bookings/{booking_id}/status",
     response_model=BookingResponse,
@@ -554,8 +555,6 @@ def update_booking_status(
     return booking
 
 
-# Booking Cancellation Endpoint :-
-
 @app.post(
     "/bookings/{booking_id}/cancel",
     response_model=BookingCancelResponse,
@@ -596,8 +595,8 @@ def cancel_booking(
 
         if trip is None:
             raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Trip not found",
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Trip not found",
             )
 
         remaining_hours = hours_until(
@@ -635,8 +634,6 @@ def cancel_booking(
     }
 
 
-# Operators Summary Endpoint :-
-
 @app.get(
     "/operator/summary",
     response_model=OperatorSummaryResponse,
@@ -645,7 +642,6 @@ def get_operator_summary(
     current_user: User = Depends(require_role("operator")),
     db: Session = Depends(get_db),
 ):
-    # Calculate total revenue
     charges = (
         db.query(func.sum(Ledger.amount_inr))
         .filter(Ledger.entry_type == "charge")
@@ -662,7 +658,6 @@ def get_operator_summary(
 
     revenue = charges - refunds
 
-    # Count bookings by status
     status_counts = (
         db.query(Booking.status, func.count(Booking.id))
         .group_by(Booking.status)
@@ -674,7 +669,6 @@ def get_operator_summary(
         for booking_status, count in status_counts
     }
 
-    # Find busiest route using non-cancelled bookings
     busiest_route = (
         db.query(
             Route.id,
@@ -709,7 +703,6 @@ def get_operator_summary(
         "busiest_route_seats": route_seats,
     }
 
-# Operator Report held Endpoint :-
 
 @app.post(
     "/operator/release-stale-holds",
@@ -747,9 +740,6 @@ def release_stale_holds(
         "released": len(released_ids),
         "booking_ids": released_ids,
     }
-
-
-# Merge two operators upcoming trips into a combined route timetable
 
 
 @app.get("/routes/{route_id}/timetable")
@@ -795,6 +785,7 @@ def get_route_timetable(
         }
         for trip in merged
     ]
+
 
 @app.post("/ai/search")
 def ai_trip_search(
@@ -865,10 +856,9 @@ def ai_trip_search(
     }
 
 
-
 @app.get("/advisories/search")
 def advisory_search(
     q: str = Query(..., min_length=3),
-    top_k: int = Query(3, ge=1, le=8)
+    top_k: int = Query(3, ge=1, le=8),
 ):
     return search_advisories(q, top_k)

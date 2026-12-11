@@ -1,4 +1,3 @@
-
 def merge_sorted(a, b, key=lambda x: x):
     """Merge two sorted lists. Elements from a come first when keys tie."""
     i = j = 0
@@ -54,6 +53,7 @@ def pairs_for_budget_nested(fares, budget):
                 pairs.append((i, j))
 
     return pairs, comparisons
+
 
 def pairs_for_budget_hashed(fares, budget):
     """Find index pairs using a hash map."""

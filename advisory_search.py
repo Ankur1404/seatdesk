@@ -16,7 +16,6 @@ def cosine_similarity(a, b):
     return dot_product / (magnitude_a * magnitude_b)
 
 
-
 def search_advisories(query: str, top_k: int = 3):
     """Return the most relevant advisories for a search query."""
     query_embedding = mock_embed(query)

@@ -24,7 +24,7 @@ class UserResponse(BaseModel):
     full_name: str
     role: str
 
-# Trip Schema :-
+
 class TripResponse(BaseModel):
     id: int
     origin: str
@@ -42,7 +42,7 @@ class TripListResponse(BaseModel):
     page: int
     limit: int
 
-# Booking Schema :-
+
 class BookingCreateRequest(BaseModel):
     trip_id: int
     seats: int = Field(ge=1, le=6)
@@ -74,7 +74,6 @@ class BookingCancelResponse(BaseModel):
     status: str
     refund_inr: int
 
-# Operator Schema :-
 
 class OperatorSummaryResponse(BaseModel):
     revenue_inr: int
@@ -87,7 +86,6 @@ class ReleaseStaleHoldsResponse(BaseModel):
     released: int
     booking_ids: list[int]
 
-# booking query shema
 
 class TripQuery(BaseModel):
     origin: str | None = None

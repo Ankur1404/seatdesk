@@ -1,7 +1,4 @@
-
-// ===============================
-// DOM ELEMENTS
-// ===============================
+// DOM Elements
 
 const pageViews = {
     home: document.getElementById("home-view"),
@@ -40,9 +37,7 @@ const bookingList = document.getElementById("booking-list");
 let currentUser = null;
 let currentFilters = {};
 
-// ===============================
-// NAVIGATION
-// ===============================
+// Navigation
 
 function showView(viewName) {
     const token = localStorage.getItem("seatdesk_token");
@@ -94,9 +89,7 @@ document.addEventListener("click", (event) => {
     }
 });
 
-// ===============================
-// USER INTERFACE
-// ===============================
+// User Interface
 
 function updateUserInterface(user) {
     currentUser = user;
@@ -124,9 +117,7 @@ function clearUserInterface() {
     logoutButton.hidden = true;
 }
 
-// ===============================
-// SESSION RESTORATION
-// ===============================
+// Session Restoration
 
 async function restoreSession() {
     const token = localStorage.getItem("seatdesk_token");
@@ -157,9 +148,7 @@ async function restoreSession() {
     }
 }
 
-// ===============================
-// AUTHENTICATION
-// ===============================
+// Authentication
 
 async function completeAuthentication(token, successMessage) {
     localStorage.setItem("seatdesk_token", token);
@@ -185,7 +174,6 @@ async function completeAuthentication(token, successMessage) {
     }
 }
 
-// Login
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -212,7 +200,6 @@ loginForm.addEventListener("submit", async (event) => {
     }
 });
 
-// Registration
 registerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -251,7 +238,6 @@ registerForm.addEventListener("submit", async (event) => {
     }
 });
 
-// Login / Register tabs
 loginTab.addEventListener("click", () => {
     loginForm.hidden = false;
     registerForm.hidden = true;
@@ -272,7 +258,6 @@ registerTab.addEventListener("click", () => {
     authMessage.textContent = "";
 });
 
-// Logout
 logoutButton.addEventListener("click", () => {
     localStorage.removeItem("seatdesk_token");
 
@@ -284,9 +269,7 @@ logoutButton.addEventListener("click", () => {
     showView("home");
 });
 
-// ===============================
-// TRIP SEARCH AND DISPLAY
-// ===============================
+// Trip Search and Display
 
 function renderTrips(trips) {
     tripList.replaceChildren();
@@ -362,7 +345,6 @@ function loadTrips(filters = currentFilters, preserveMessage = false) {
         });
 }
 
-// Search form
 searchForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -382,9 +364,7 @@ searchForm.addEventListener("submit", (event) => {
     loadTrips(filters);
 });
 
-// ===============================
-// CREATE BOOKING
-// ===============================
+// Create Booking
 
 // Exactly one delegated click listener on trip-list
 tripList.addEventListener("click", async (event) => {
@@ -430,9 +410,8 @@ tripList.addEventListener("click", async (event) => {
         bookButton.disabled = false;
     }
 });
-// ===============================
-// PASSENGER DASHBOARD
-// ===============================
+
+// Passenger Dashboard
 
 async function loadDashboard() {
     const token = localStorage.getItem("seatdesk_token");
@@ -485,10 +464,8 @@ async function loadDashboard() {
             }))
         );
 
-        // Total bookings
         totalBookings.textContent = data.total;
 
-        // Count upcoming journeys
         const now = new Date();
 
         const upcomingCount = bookingsWithTrips.filter((booking) => {
@@ -544,9 +521,8 @@ async function loadDashboard() {
             error.message || "Could not load dashboard";
     }
 }
-// ===============================
-// MY BOOKINGS
-// ===============================
+
+// My Bookings
 
 async function loadBookings() {
     console.log("loadBookings started");
@@ -634,9 +610,7 @@ async function loadBookings() {
     }
 }
 
-// ===============================
-// INITIAL LOAD
-// ===============================
+// Initial Load
 
 loadTrips();
 restoreSession();

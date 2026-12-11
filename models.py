@@ -1,7 +1,8 @@
-from sqlalchemy import String, Integer,ForeignKey
-from sqlalchemy.orm import relationship,mapped_column, Mapped
+from sqlalchemy import String, Integer, ForeignKey
+from sqlalchemy.orm import relationship, mapped_column, Mapped
 
 from db import Base
+
 
 class User(Base):
     __tablename__ = "users"
@@ -10,8 +11,8 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     full_name: Mapped[str] = mapped_column(String(100), nullable=False)
-    role: Mapped[str] = mapped_column(String(20), nullable=False, default="passenger"
-    )
+    role: Mapped[str] = mapped_column(String(20), nullable=False, default="passenger")
+
 
 class Route(Base):
     __tablename__ = "routes"
@@ -20,6 +21,7 @@ class Route(Base):
     origin: Mapped[str] = mapped_column(String(50), nullable=False)
     destination: Mapped[str] = mapped_column(String(50), nullable=False)
     distance_km: Mapped[int] = mapped_column(Integer, nullable=False)
+
 
 class Trip(Base):
     __tablename__ = "trips"
@@ -47,7 +49,6 @@ class Booking(Base):
     created_at: Mapped[str] = mapped_column(String(19), nullable=False)
 
     trip: Mapped["Trip"] = relationship()
-
 
 
 class Ledger(Base):

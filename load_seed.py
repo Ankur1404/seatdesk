@@ -1,7 +1,8 @@
 from seed_data import build
 import bcrypt
-from db import engine,SessionLocal,Base
-from models import User,Route,Trip,Booking,Ledger
+from db import engine, SessionLocal, Base
+from models import User, Route, Trip, Booking, Ledger
+
 
 def load():
     Base.metadata.drop_all(bind=engine)
@@ -26,10 +27,8 @@ def load():
         f"trips={len(data['trips'])} "
         f"bookings={len(data['bookings'])} "
         f"ledger={len(data['ledger'])}"
-
     )
 
-        
 
 if __name__ == "__main__":
     load()
