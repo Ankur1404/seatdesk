@@ -674,4 +674,3 @@ Response body:
 | F4 | Search with `max_fare=600` | HTTP 200; total 12; IDs `[5, 8, 9, 10, 22, 23, 24, 25, 27, 28]`; 10 trip cards rendered; message `12 trips found`. |
 | F5 | Search for Delhi | HTTP 200; total 0; no trip cards rendered; empty state `No trips found`; message `0 trips found`. |
 
-
