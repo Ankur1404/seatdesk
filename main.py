@@ -796,13 +796,6 @@ def get_route_timetable(
         for trip in merged
     ]
 
-
-
-# AI Search :-
-
-
-# C3: Search available trips using a passenger's natural-language query.
-
 @app.post("/ai/search")
 def ai_trip_search(
     request: AISearchRequest,
@@ -871,7 +864,7 @@ def ai_trip_search(
         "trips": trips,
     }
 
-# C4: Return relevant advisories when the user mentions a problem.
+
 
 @app.get("/advisories/search")
 def advisory_search(

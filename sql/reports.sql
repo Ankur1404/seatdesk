@@ -2,9 +2,9 @@ SELECT
     r.origin,
     r.destination,
     COUNT(b.id) AS bookings,
-    SUM(b.amount_inr) AS amount_inr,
-    SUM(b.seats) AS seats
-    FROM bookings b
+    SUM(b.seats) AS seats,
+SUM(b.amount_inr) AS amount_inr
+FROM bookings b
 JOIN trips t ON b.trip_id = t.id
 JOIN routes r ON t.route_id = r.id
 WHERE b.status <> 'cancelled'
