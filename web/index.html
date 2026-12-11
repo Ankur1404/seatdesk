@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172B3A">
+    <meta name="description" content="SeatDesk - Simple intercity bus booking.">
+    <title>SeatDesk - Intercity Bus Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+
+        <a href="#home" class="brand">SeatDesk<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="#home" class="nav-link active" data-view="home">
+                Home
+            </a>
+
+            <a href="#trips" class="nav-link" data-view="trips">
+                Find Trips
+            </a>
+
+            <a href="#bookings" class="nav-link" data-view="bookings">
+                My Bookings
+            </a>
+
+            <a href="#profile" class="nav-link" data-view="profile">
+                Profile
+            </a>
+        </div>
+
+        <div class="nav-auth">
+            <span id="user-name"></span>
+
+            <button type="button" id="logout-btn" class="secondary-button" hidden>
+                Logout
+            </button>
+        </div>
+
+    </nav>
+
+    <main>
+
+        <!-- Home / Authentication -->
+        <section id="home-view" class="page-view">
+
+            <section class="auth-section">
+
+                <div class="auth-card">
+
+                    <div class="auth-heading">
+                        <p class="eyebrow">WELCOME TO SEATDESK</p>
+
+                        <h1>Your journey starts here.</h1>
+
+                        <p>
+                            Sign in or create an account to book your journey.
+                        </p>
+                    </div>
+
+                    <!-- Authentication Tabs -->
+                    <div class="auth-tabs">
+
+                        <button type="button" id="login-tab" class="auth-tab active">
+                            Sign in
+                        </button>
+
+                        <button type="button" id="register-tab" class="auth-tab">
+                            Create account
+                        </button>
+
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="login-form" class="auth-form">
+
+                        <div class="form-group">
+                            <label for="email">Email address</label>
+
+                            <input type="email" id="email" name="email" placeholder="you@example.com"
+                                autocomplete="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                autocomplete="current-password" required>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Sign in
+                        </button>
+
+                    </form>
+
+                    <!-- Registration Form -->
+                    <form id="register-form" class="auth-form" hidden>
+
+                        <div class="form-group">
+                            <label for="name">Full name</label>
+
+                            <input type="text" id="name" name="full_name" placeholder="Enter your full name"
+                                autocomplete="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-email">
+                                Email address
+                            </label>
+
+                            <input type="email" id="register-email" name="email" placeholder="you@example.com"
+                                autocomplete="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-password">
+                                Password
+                            </label>
+
+                            <input type="password" id="register-password" name="password"
+                                placeholder="Create a password" minlength="8" autocomplete="new-password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-password">
+                                Confirm password
+                            </label>
+
+                            <input type="password" id="confirm-password" placeholder="Re-enter your password"
+                                minlength="8" autocomplete="new-password" required>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Create account
+                        </button>
+
+                    </form>
+
+                    <!-- Authentication Feedback -->
+                    <p id="auth-message" class="feedback-message" role="status" aria-live="polite"></p>
+
+                    <p class="auth-note">
+                        You can explore available trips without signing in.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- Passenger Dashboard -->
+        <section id="dashboard-view" class="page-view" hidden>
+
+            <div class="section-heading">
+
+                <p class="eyebrow">PASSENGER DASHBOARD</p>
+
+                <h1>
+                    Welcome back,
+                    <span id="dashboard-name">Passenger</span>
+                </h1>
+
+                <p>Manage your journeys from one place.</p>
+
+            </div>
+
+            <div class="dashboard-summary">
+
+                <div class="summary-card">
+                    <p>Total bookings</p>
+                    <h2 id="total-bookings">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Upcoming journeys</p>
+                    <h2 id="upcoming-bookings">0</h2>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>Recent bookings</h2>
+
+                <a href="#bookings" data-view="bookings">
+                    View all
+                </a>
+            </div>
+
+            <div id="recent-bookings"></div>
+
+        </section>
+
+        <!-- Find Trips -->
+        <section id="trips-view" class="page-view">
+
+            <section class="search-section">
+
+                <div class="section-heading">
+                    <p class="eyebrow">EXPLORE DESTINATIONS</p>
+
+                    <h1>Where would you like to go?</h1>
+
+                    <p>Find your next intercity journey.</p>
+                </div>
+
+                <!-- Trip Search Form -->
+                <form id="search-form" class="search-form">
+
+                    <div class="form-group">
+                        <label for="origin">From</label>
+
+                        <input type="text" id="origin" name="origin" placeholder="Departure city">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destination">To</label>
+
+                        <input type="text" id="destination" name="destination" placeholder="Destination city">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="max-fare">Maximum fare (₹)</label>
+
+                        <input type="text" id="max-fare" name="max_fare" placeholder="Your budget">
+                    </div>
+
+                    <button type="submit" class="primary-button search-button">
+                        Search trips
+                    </button>
+
+                </form>
+
+                <!-- Trip Search / Booking Feedback -->
+                <p id="message" class="feedback-message" role="status" aria-live="polite"></p>
+
+            </section>
+
+            <!-- Available Trips -->
+            <section class="trips-section">
+
+                <div class="section-heading">
+                    <p class="eyebrow">YOUR NEXT JOURNEY</p>
+                    <h2>Available trips</h2>
+                </div>
+
+                <div id="trip-list" class="trip-grid"></div>
+
+            </section>
+
+        </section>
+
+        <!-- My Bookings -->
+        <section id="bookings-view" class="page-view" hidden>
+
+            <div class="section-heading">
+                <p class="eyebrow">YOUR JOURNEYS</p>
+
+                <h1>My Bookings</h1>
+
+                <p>View and manage your bus tickets.</p>
+            </div>
+
+            <div id="booking-list" class="booking-list">
+
+                <p class="empty">
+                    Your bookings will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Booking Details -->
+        <section id="booking-details-view" class="page-view" hidden>
+
+            <div class="section-heading">
+                <p class="eyebrow">BOOKING INFORMATION</p>
+                <h1>Booking Details</h1>
+            </div>
+
+            <div id="booking-details" class="booking-details"></div>
+
+            <button type="button" id="back-to-bookings" class="secondary-button">
+                Back to bookings
+            </button>
+
+        </section>
+
+        <!-- Passenger Profile -->
+        <section id="profile-view" class="page-view" hidden>
+
+            <div class="section-heading">
+                <p class="eyebrow">YOUR ACCOUNT</p>
+
+                <h1>My Profile</h1>
+
+                <p>Your passenger information.</p>
+            </div>
+
+            <div class="profile-card">
+
+                <p>
+                    <strong>Name:</strong>
+                    <span id="profile-name">-</span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="profile-email">-</span>
+                </p>
+
+                <p>
+                    <strong>Role:</strong>
+                    <span id="profile-role">-</span>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>SeatDesk · Making intercity travel simpler.</p>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
