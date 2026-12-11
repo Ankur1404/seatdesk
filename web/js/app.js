@@ -767,6 +767,10 @@ function renderTrips(trips) {
         const route = document.createElement("h3");
         route.textContent = `${trip.origin} → ${trip.destination}`;
 
+        const tripIdMeta = document.createElement("p");
+        tripIdMeta.className = "trip-id-meta";
+        tripIdMeta.textContent = `Trip ID: #${trip.id}`;
+
         const metaList = document.createElement("div");
         metaList.className = "trip-meta-list";
 
@@ -843,7 +847,7 @@ function renderTrips(trips) {
         }
 
         footer.appendChild(bookButton);
-        card.append(route, metaList, footer);
+        card.append(route, tripIdMeta, metaList, footer);
         tripList.appendChild(card);
     });
 }
@@ -1033,8 +1037,9 @@ async function executeBooking(tripId, seats = 1) {
         const routeLabel = trip
             ? `${trip.origin} → ${trip.destination}`
             : `Trip #${data.trip_id}`;
+        const resolvedTripId = trip?.id ?? data.trip_id;
         holdCheckoutText.textContent =
-            `Booking #${data.id} held for ${routeLabel} (${data.seats} ${data.seats === 1 ? "seat" : "seats"} · ₹${data.amount_inr}).`;
+            `Booking #${data.id} · Trip #${resolvedTripId} held for ${routeLabel} (${data.seats} ${data.seats === 1 ? "seat" : "seats"} · ₹${data.amount_inr}).`;
         holdCheckoutBar.hidden = false;
     } catch (error) {
         setFeedback(message, "Could not reach SeatDesk", "error");
@@ -1089,6 +1094,7 @@ function renderCheckout(booking) {
     }
 
     const trip = booking.trip;
+    const resolvedTripId = trip?.id ?? booking.trip_id;
 
     const detailsCard = document.createElement("article");
     detailsCard.className = "checkout-card";
@@ -1100,11 +1106,11 @@ function renderCheckout(booking) {
     const routeHeading = document.createElement("h2");
     routeHeading.textContent = trip
         ? `${trip.origin} → ${trip.destination}`
-        : `Trip #${booking.trip_id}`;
+        : `Trip #${resolvedTripId}`;
 
     const refText = document.createElement("p");
     refText.className = "booking-ref";
-    refText.textContent = `Booking Reference #${booking.id}`;
+    refText.textContent = `Booking #${booking.id} · Trip #${resolvedTripId}`;
 
     headingGroup.append(routeHeading, refText);
     topRow.append(headingGroup, createStatusBadge(booking.status));
@@ -1113,6 +1119,8 @@ function renderCheckout(booking) {
     metaGrid.className = "booking-meta-grid";
 
     metaGrid.append(
+        createMetaItem("Booking ID", `#${booking.id}`),
+        createMetaItem("Trip ID", `#${resolvedTripId}`),
         createMetaItem("Departure", trip ? formatDateTime(trip.departure_at) : "Unavailable"),
         createMetaItem("Operator", trip ? trip.operator : "Unavailable"),
         createMetaItem("Bus Type", trip ? trip.bus_type : "Unavailable"),
@@ -1244,6 +1252,7 @@ function renderDeskPay(booking, outcomeState = null) {
     }
 
     const trip = booking.trip;
+    const resolvedTripId = trip?.id ?? booking.trip_id;
 
     const orderCard = document.createElement("div");
     orderCard.className = "deskpay-order-card";
@@ -1255,10 +1264,10 @@ function renderDeskPay(booking, outcomeState = null) {
     const orderRoute = document.createElement("h3");
     orderRoute.textContent = trip
         ? `${trip.origin} → ${trip.destination}`
-        : `Trip #${booking.trip_id}`;
+        : `Trip #${resolvedTripId}`;
     const orderRef = document.createElement("p");
     orderRef.className = "booking-ref";
-    orderRef.textContent = `Booking #${booking.id} · ${booking.seats} ${booking.seats === 1 ? "seat" : "seats"}`;
+    orderRef.textContent = `Booking #${booking.id} · Trip #${resolvedTripId} · ${booking.seats} ${booking.seats === 1 ? "seat" : "seats"}`;
     orderHeading.append(orderRoute, orderRef);
 
     orderTop.append(orderHeading, createStatusBadge(booking.status));
@@ -1266,6 +1275,8 @@ function renderDeskPay(booking, outcomeState = null) {
     const orderMeta = document.createElement("div");
     orderMeta.className = "booking-meta-grid";
     orderMeta.append(
+        createMetaItem("Booking ID", `#${booking.id}`),
+        createMetaItem("Trip ID", `#${resolvedTripId}`),
         createMetaItem("Departure", trip ? formatDateTime(trip.departure_at) : "Unavailable"),
         createMetaItem("Operator", trip ? `${trip.operator} (${trip.bus_type})` : "Unavailable"),
         createMetaItem("Passenger", currentUser ? `${currentUser.full_name} (${currentUser.email})` : "Passenger")
@@ -1301,7 +1312,8 @@ function renderDeskPay(booking, outcomeState = null) {
         const resultMeta = document.createElement("div");
         resultMeta.className = "booking-meta-grid";
         resultMeta.append(
-            createMetaItem("Booking Reference", `#${booking.id}`),
+            createMetaItem("Booking ID", `#${booking.id}`),
+            createMetaItem("Trip ID", `#${resolvedTripId}`),
             createMetaItem("Amount", `₹${booking.amount_inr}`),
             createMetaItem("Backend Status", booking.status.toUpperCase()),
             createMetaItem("Simulation Method", selectedPaymentMethod.toUpperCase())
@@ -1636,6 +1648,7 @@ async function handleCancelAction(booking, feedbackElement, onAfterCancel) {
 
 function buildBookingCard(booking, { compact = false, feedbackTarget = bookingsFeedback, onUpdate = null } = {}) {
     const trip = booking.trip;
+    const resolvedTripId = trip?.id ?? booking.trip_id;
     const card = document.createElement("article");
     card.className = "booking-card";
 
@@ -1646,11 +1659,11 @@ function buildBookingCard(booking, { compact = false, feedbackTarget = bookingsF
     const route = document.createElement("h3");
     route.textContent = trip
         ? `${trip.origin} → ${trip.destination}`
-        : `Trip #${booking.trip_id}`;
+        : `Trip #${resolvedTripId}`;
 
     const ref = document.createElement("p");
     ref.className = "booking-ref";
-    ref.textContent = `Booking #${booking.id} · ${getPaymentLabel(booking.status)}`;
+    ref.textContent = getPaymentLabel(booking.status);
 
     titleGroup.append(route, ref);
     topRow.append(titleGroup, createStatusBadge(booking.status));
@@ -1658,6 +1671,8 @@ function buildBookingCard(booking, { compact = false, feedbackTarget = bookingsF
     const metaGrid = document.createElement("div");
     metaGrid.className = "booking-meta-grid";
     metaGrid.append(
+        createMetaItem("Booking ID", `#${booking.id}`),
+        createMetaItem("Trip ID", `#${resolvedTripId}`),
         createMetaItem("Departure", trip ? formatDateTime(trip.departure_at) : "Unavailable"),
         createMetaItem("Seats", `${booking.seats} ${booking.seats === 1 ? "seat" : "seats"}`),
         createMetaItem("Total Amount", `₹${booking.amount_inr}`)
@@ -1859,6 +1874,7 @@ function renderBookingDetails(booking) {
     }
 
     const trip = booking.trip;
+    const resolvedTripId = trip?.id ?? booking.trip_id;
     const card = document.createElement("article");
     card.className = "details-card";
 
@@ -1869,11 +1885,11 @@ function renderBookingDetails(booking) {
     const route = document.createElement("h2");
     route.textContent = trip
         ? `${trip.origin} → ${trip.destination}`
-        : `Trip #${booking.trip_id}`;
+        : `Trip #${resolvedTripId}`;
 
     const ref = document.createElement("p");
     ref.className = "booking-ref";
-    ref.textContent = `Booking Reference #${booking.id}`;
+    ref.textContent = `Booking #${booking.id} · Trip #${resolvedTripId}`;
 
     headingGroup.append(route, ref);
     topRow.append(headingGroup, createStatusBadge(booking.status));
@@ -1881,6 +1897,8 @@ function renderBookingDetails(booking) {
     const metaGrid = document.createElement("div");
     metaGrid.className = "booking-meta-grid";
     metaGrid.append(
+        createMetaItem("Booking ID", `#${booking.id}`),
+        createMetaItem("Trip ID", `#${resolvedTripId}`),
         createMetaItem("Status", booking.status.toUpperCase()),
         createMetaItem("Payment State", getPaymentLabel(booking.status)),
         createMetaItem("Departure", trip ? formatDateTime(trip.departure_at) : "Unavailable"),

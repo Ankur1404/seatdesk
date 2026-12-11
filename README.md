@@ -663,14 +663,17 @@ Response body:
 
 **Result:** The API rejected a query shorter than the required three characters.
 
-
-### Part D — Browser Client Verification
+### Part D — Browser Client Verification (F1–F10)
 
 | Checkpoint | Test | Actual result |
 |---|---|---|
 | F1 / W08 | Initial trip listing | HTTP 200; total 40; page 1; limit 10; IDs `[2, 3, 4, 5, 7, 8, 9, 10, 12, 13]`; 10 trip cards rendered; message `40 trips found`; `X-Process-Time` header present. |
 | F2 | Search Pune to Goa | HTTP 200; total 4; IDs `[42, 43, 44, 45]`; 4 trip cards rendered; message `4 trips found`. |
-| F3 | Invalid max-fare validation | Tested invalid max-fare inputs (`seatdesk` and `0`). Validation message displayed: `Max fare must be a positive whole number`. |
+| F3 | Invalid max-fare validation | Entered `seatdesk` and `0` as invalid max-fare values. Validation message displayed: `Max fare must be a positive whole number`. |
 | F4 | Search with `max_fare=600` | HTTP 200; total 12; IDs `[5, 8, 9, 10, 22, 23, 24, 25, 27, 28]`; 10 trip cards rendered; message `12 trips found`. |
 | F5 | Search for Delhi | HTTP 200; total 0; no trip cards rendered; empty state `No trips found`; message `0 trips found`. |
-
+| F6 | Book while logged out | Authentication modal opened and displayed the selected Bengaluru → Chennai trip, 1 seat, ₹690. |
+| F7 | Failed login | Invalid credentials displayed `Wrong email or password`. |
+| F8 | Successful login | Passenger dashboard displayed after successful authentication, with the logged-in passenger profile and booking information. |
+| F9 | Booking creation and checkout | Booking #111 was created with HELD status for Pune → Goa, 1 seat, amount ₹620. Checkout displayed the booking reference, trip details and fare summary. |
+| F10 | DeskPay demo payment | Simulated payment succeeded. Booking #111 displayed backend status `CONFIRMED`, with amount ₹620. |
